@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<title>clube de comida — pratos principais</title>
+<meta name="claude:search" content="Site de um restaurante moderno em Luanda chamado clube de comida, com cinco páginas: início, menu, bebidas, equipa e contacto. Tem um prato do dia que muda todos os dias, menu filtrável, carrossel de testemunhos, formulário de contacto e mapa. Visual elegante em branco com amarelo e superfícies escuras.">
+<meta name="description" content="clube de comida — pratos principais. Um restaurante moderno feito para satisfazer quem se senta à nossa mesa.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- Estilos: ver style.css -->
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Saltar para o conteúdo</a>
+
+<!-- Símbolo SVG reutilizável: prato com talheres (substitui imagens externas) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="plate" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+    <circle cx="50" cy="50" r="30"/><circle cx="50" cy="50" r="20" opacity=".6"/>
+    <path d="M12 18v26M8 18v12a4 4 0 0 0 8 0V18M88 18c-6 4-6 20 0 26M88 18v64M12 44v38"/>
+    <path d="M42 50c4-8 12-8 16 0" opacity=".7"/>
+  </symbol>
+</svg>
+
+<!-- ===== Cabeçalho com hamburger ===== -->
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#inicio">clube de <b>comida</b></a>
+    <button class="burger" id="burger" aria-expanded="false" aria-controls="menu-panel" aria-label="Abrir menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<nav id="menu-panel" aria-label="Navegação principal">
+  <a href="#inicio">Início</a>
+  <a href="#menu">Menu</a>
+  <a href="#bebidas">Bebidas</a>
+  <a href="#equipa">A equipa</a>
+  <a href="#contacto">Contacto</a>
+</nav>
+
+<main id="main" tabindex="-1">
+
+<!-- ================= PÁGINA 1: INÍCIO ================= -->
+<div class="page" id="p-inicio">
+  <section class="hero" aria-labelledby="h-hero">
+    <div class="hero-glow" data-parallax="0.25" aria-hidden="true"></div>
+    <div class="wrap">
+      <div class="reveal">
+        <p class="mono">&gt; pratos principais_</p>
+        <h1 id="h-hero">Aqui, o prato é <em>o protagonista</em>.</h1>
+        <p class="lead">Somos um restaurante moderno e o nosso objectivo é simples: deixar-te satisfeito. Cozinha com alma angolana, mão de chef e ambiente à vontade.</p>
+        <div class="cta">
+          <a class="btn" href="#menu">Ver o menu</a>
+          <a class="btn ghost" href="#prato">Prato do dia</a>
+        </div>
+      </div>
+      <div class="art reveal" style="--d:.15s" role="img" aria-label="Ilustração de um prato com talheres">
+        <svg><use href="#plate"/></svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- Prato do dia -->
+  <section id="prato" aria-labelledby="h-dia">
+    <div class="wrap">
+      <div class="head reveal"><p class="mono">// hoje na cozinha</p><h2 id="h-dia">Prato do dia</h2></div>
+      <article class="dish reveal" id="dia" aria-live="polite"></article>
+    </div>
+  </section>
+
+  <!-- Testemunhos (carrossel) -->
+  <section aria-labelledby="h-test">
+    <div class="wrap">
+      <div class="head reveal"><p class="mono">// quem já passou por cá</p><h2 id="h-test">O que dizem à mesa</h2></div>
+      <div class="carousel reveal" id="carousel" role="region" aria-roledescription="carrossel" aria-label="Testemunhos de clientes">
+        <div id="slides" aria-live="polite"></div>
+        <div class="ctrl" id="ctrl"></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ================= PÁGINA 2: MENU ================= -->
+<div class="page" id="p-menu">
+  <section aria-labelledby="h-menu">
+    <div class="wrap">
+      <div class="head reveal"><p class="mono">// a carta</p><h1 id="h-menu" style="font-size:clamp(2rem,5vw,3rem)">O nosso menu</h1>
+        <p>Escolhe a categoria e deixa o apetite decidir. Tudo feito na hora, com ingredientes da época.</p></div>
+      <div class="chips reveal" role="group" aria-label="Filtrar por categoria" id="chips"></div>
+      <div class="grid" id="menu-grid" aria-live="polite"></div>
+    </div>
+  </section>
+</div>
+
+<!-- ================= PÁGINA: BEBIDAS ================= -->
+<div class="page" id="p-bebidas">
+  <section aria-labelledby="h-beb">
+    <div class="wrap">
+      <div class="head reveal"><p class="mono">// para acompanhar</p><h1 id="h-beb" style="font-size:clamp(2rem,5vw,3rem)">Bebidas</h1>
+        <p>Sumos fresquinhos, cocktails da casa, cervejas bem geladas e um café para fechar a refeição.</p></div>
+      <div id="bebidas-box"></div>
+    </div>
+  </section>
+</div>
+
+<!-- ================= PÁGINA 3: EQUIPA ================= -->
+<div class="page" id="p-equipa">
+  <section aria-labelledby="h-eq">
+    <div class="wrap">
+      <div class="head reveal"><p class="mono">// quem cozinha e serve</p><h1 id="h-eq" style="font-size:clamp(2rem,5vw,3rem)">A equipa</h1>
+        <p>Gente que gosta de comer bem e de ver os outros a comer ainda melhor. Prazer em conhecer!</p></div>
+      <div class="grid team" id="team-grid"></div>
+    </div>
+  </section>
+</div>
+
+<!-- ================= PÁGINA 4: CONTACTO ================= -->
+<div class="page" id="p-contacto">
+  <section aria-labelledby="h-ct">
+    <div class="wrap">
+      <div class="head reveal"><p class="mono">// fala connosco</p><h1 id="h-ct" style="font-size:clamp(2rem,5vw,3rem)">Reservas e contacto</h1>
+        <p>Queres reservar mesa, organizar um jantar ou só dizer olá? Escreve-nos e respondemos no mesmo dia.</p></div>
+      <div class="two">
+        <div class="card reveal" style="padding:1.5rem">
+          <form id="form" novalidate>
+            <div class="field"><label for="nome">Nome</label>
+              <input id="nome" name="nome" autocomplete="name" required aria-describedby="e-nome"><p class="err" id="e-nome"></p></div>
+            <div class="field"><label for="email">Email</label>
+              <input id="email" name="email" type="email" autocomplete="email" required aria-describedby="e-email"><p class="err" id="e-email"></p></div>
+            <div class="field"><label for="telefone">Telefone / WhatsApp</label>
+              <input id="telefone" name="telefone" type="tel" autocomplete="tel" required aria-describedby="e-telefone"><p class="err" id="e-telefone"></p></div>
+            <div class="field"><label for="msg">Mensagem</label>
+              <textarea id="msg" name="msg" rows="4" required aria-describedby="e-msg"></textarea><p class="err" id="e-msg"></p></div>
+            <button class="btn" type="submit">Enviar mensagem</button>
+          </form>
+          <p class="ok" id="ok" role="status" tabindex="-1">Obrigado! Recebemos a tua mensagem e vamos responder em breve.</p>
+        </div>
+        <div class="reveal" style="--d:.15s">
+          <ul class="info">
+            <li><strong>Morada:</strong> Rua Rainha Ginga, 120 — Luanda</li>
+            <li><strong>Horário:</strong> Todos os dias, 12h00 às 23h00</li>
+            <li><strong>Telefone:</strong> +244 923 000 000</li>
+          </ul>
+          <iframe class="map" title="Mapa com a localização do clube de comida em Luanda" loading="lazy"
+            src="https://maps.google.com/maps?q=Luanda%2C%20Angola&amp;output=embed"></iframe>
+          <p style="margin-top:.6rem"><a href="https://www.google.com/maps/search/?api=1&amp;query=Luanda+Angola" target="_blank" rel="noopener">Abrir no Google Maps ↗</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+</main>
+
+<!-- ===== Footer multi-coluna ===== -->
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div><h3>Sobre</h3><p>clube de comida — pratos principais. Um restaurante moderno que existe para satisfazer quem se senta à nossa mesa.</p></div>
+      <div><h3>Links</h3><ul>
+        <li><a href="#inicio">Início</a></li><li><a href="#menu">Menu</a></li><li><a href="#bebidas">Bebidas</a></li>
+        <li><a href="#equipa">Equipa</a></li><li><a href="#contacto">Contacto</a></li></ul></div>
+      <div><h3>Contacto</h3><p>Rua Rainha Ginga, 120<br>Luanda, Angola<br>ola@clubedecomida.example</p></div>
+      <div><h3>Social</h3>
+        <div class="social">
+          <a href="https://instagram.com" target="_blank" rel="noopener" aria-label="Instagram (abre noutro separador)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 8.2a3.2 3.2 0 1 1 0-6.4 3.2 3.2 0 0 1 0 6.4zM17.3 5.5a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4zM7.5 2h9A5.5 5.5 0 0 1 22 7.5v9a5.5 5.5 0 0 1-5.5 5.5h-9A5.5 5.5 0 0 1 2 16.5v-9A5.5 5.5 0 0 1 7.5 2zm0 2A3.5 3.5 0 0 0 4 7.5v9A3.5 3.5 0 0 0 7.5 20h9a3.5 3.5 0 0 0 3.5-3.5v-9A3.5 3.5 0 0 0 16.5 4z"/></svg></a>
+          <a href="https://facebook.com" target="_blank" rel="noopener" aria-label="Facebook (abre noutro separador)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 22v-8h2.7l.5-3.3h-3.2V8.6c0-.9.4-1.7 1.8-1.7h1.5V4.1S15.5 4 14.4 4C12 4 10.4 5.4 10.4 8v2.7H7.7V14h2.7v8z"/></svg></a>
+          <a href="https://x.com" target="_blank" rel="noopener" aria-label="X (abre noutro separador)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.3L5.3 21H2.2l7.2-8.3L2 3h6.4l4.4 5.8zm-1.1 16.2h1.7L7.4 4.7H5.6z"/></svg></a>
+        </div>
+      </div>
+    </div>
+    <p class="copy">© 2026 clube de comida. Todos os direitos reservados.</p>
+  </div>
+</footer>
+
+<!-- Lógica e dados: ver script.js -->
+<script src="script.js" defer></script>
+</body>
+</html>
